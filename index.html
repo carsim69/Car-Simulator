@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width , initial-scale=1,0">
+    <title>car-case</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="background-animation"></div>
+    <main class="case-container">
+        <h1>Открыть</h1>
+        <div class="balance-container">
+            Ваш баланс: <span id="balanceDisplay">500</span> 💰
+        </div>
+        <button id="bonusBtn" class="bonus-btn">Забрать бонус</button>
+
+        <div class="case-window">
+            <div class="roulette" id="roulette"></div>
+            <div class="pointer"></div>
+        </div>
+
+        <!-- Кнопки должны идти отдельно, друг за другом -->
+        <button id="openBtn">Открыть кейс</button>
+
+        <button id="garageBtn"
+            style="margin-top: 15px; background: linear-gradient(45deg, #4b69ff, #00c9ff); color: white; padding: 15px 40px; font-size: 1.2rem; border-radius: 50px; cursor: pointer; border: none;">
+            Мой гараж 🚗
+        </button>
+
+        <h2 id="result"></h2>
+    </main>
+    <!-- Всплывающее окно с выигрышем -->
+    <div class="win-modal" id="winModal">
+        <div class="win-content">
+            <h2>Вы выбили!</h2>
+            <img src="" alt="" id="winImg">
+            <h3 id="winName"></h3>
+            <button id="closeBtn">Забрать</button>
+        </div>
+    </div>
+    <!-- Окно гаража -->
+    <div class="win-modal" id="garageModal">
+        <div class="win-content garage-content">
+            <h2>Мой гараж 🚗 </h2>
+            <div class="garage-grid" id="garageGrid">
+                <!-- Сюда JS будет добавлять твои машины -->
+            </div>
+            <button id="closeGarageBtn"
+                style="margin-top: 20px; background: linear-gradient(45deg, #ff00cc, #333399); color: white; padding: 10px 30px; border: none; border-radius: 50px; cursor: pointer;">Закрыть
+                гараж</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

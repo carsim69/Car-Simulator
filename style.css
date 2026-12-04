@@ -1,0 +1,363 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    color: azure;
+
+}
+
+/* твой фон */
+.background-animation {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(255, 0, 150, 0.4) 0%, rgba(0, 0, 0, 0) 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    filter: blur(80px);
+    z-index: -1;
+    animation: puls 6s infinite alternate;
+
+}
+
+@keyframes puls {
+    0% {
+        transform: translate(-50%, -50%) scale(1);
+        opcity: 0.8;
+    }
+
+    100% {
+        transform: translate(-50%, -50%) scale(1.2);
+        opacity: 1;
+    }
+}
+
+/* glass carton */
+.case-container {
+    background: rgba(red, green, blue, alpha);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(red, green, blue, 0, 2);
+    border-radius: 20px;
+    padding: 40px;
+    text-align: center;
+    box-shadow: 0 25px 45px rgba(0, 0, 0, 0.5);
+    width: 90%;
+    max-width: 800px;
+}
+
+h1 {
+    margin-bottom: 30px;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+/* Окно рулетки */
+.case-window {
+    width: 100%;
+    height: 150px;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 10px;
+    overflow: hidden;
+    /* Скрываем всё, что вылезает за края */
+    position: relative;
+    margin-bottom: 30px;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Сама лента рулетки */
+.roulette {
+    display: flex;
+    height: 100%;
+    position: absolute;
+    left: 0;
+    transition: transform 5s cubic-bezier(0.2, 1, 0.3, 1);
+    /* Плавная остановка */
+}
+
+/* Карточка с машиной внутри рулетки */
+.car-item {
+    width: 120px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.05);
+    flex-shrink: 0;
+}
+
+.car-item img {
+    width: 90px;
+    height: auto;
+    margin-bottom: 10px;
+}
+
+.car-item span {
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* Цвета редкости */
+/* 1. Обычная (Серый) */
+.common { 
+    border-bottom: 4px solid #b0c3d9; 
+}
+
+/* 2. Необычная (Зеленый) */
+.uncommon { 
+    border-bottom: 4px solid #00ff88; 
+    box-shadow: 0 0 10px rgba(0, 255, 136, 0.3);
+}
+
+/* 3. Редкая (Синий) */
+.rare { 
+    border-bottom: 4px solid #9900ff; 
+    box-shadow: 0 0 15px rgba(75, 105, 255, 0.4);
+}
+
+/* 4. Легендарная (Фиолетовый) */
+.legendary { 
+    border-bottom: 4px solid #ffe600; 
+    box-shadow: 0 0 20px rgba(211, 44, 230, 0.5);
+}
+
+/* 5. Мифическая (Золотой с сильным свечением) */
+.mythic { 
+    border-bottom: 4px solid #ff0000; 
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.8);
+    background: linear-gradient(180deg, rgba(255, 215, 0, 0.15) 0%, rgba(0, 0, 0, 0) 100%);
+}
+/* Указатель (красная полоска) */
+.pointer {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 4px;
+    height: 100%;
+    background: #ff00cc;
+    transform: translateX(-50%);
+    z-index: 8;
+    box-shadow: 0 0 15px #251f24ef;
+}
+
+button {
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: white;
+    background: linear-gradient(45deg, #ff00cc, #333399);
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#result {
+    margin-top: 20px;
+    color: #00ff88;
+}
+
+/* Затемненный фон на весь экран */
+.win-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    /* Черный полупрозрачный фон */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    /* Чтобы было поверх всего */
+
+    /* Скрываем по умолчанию */
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease;
+}
+
+/* Когда мы добавляем класс .show, окно появляется */
+.win-modal.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Сама карточка с призом */
+.win-content {
+    background: linear-gradient(135deg, #1e1e2f, #2b2b44);
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    border: 2px solid #ff00cc;
+    box-shadow: 0 0 30px rgba(255, 0, 204, 0.5);
+    position: relative;
+    transform: translateY(100vh);
+    /* Изначально она внизу за экраном */
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    /* Упругая анимация */
+}
+
+/* Когда окно активно, карточка выезжает на место */
+.win-modal.show .win-content {
+    transform: translateY(0);
+}
+
+.win-content h2 {
+    color: #00ff88;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+.win-content img {
+    width: 200px;
+    margin-bottom: 15px;
+    filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.5));
+}
+
+.win-content h3 {
+    color: white;
+    margin-bottom: 30px;
+    font-size: 1.5rem;
+}
+
+/* Кнопка "Забрать" */
+#closeBtn {
+    background: linear-gradient(45deg, #00c9ff, #92fe9d);
+    color: #000;
+    padding: 10px 30px;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.2s;
+}
+
+#closeBtn:hover {
+    transform: scale(1.05);
+}
+
+/* Стили для окна гаража */
+.garage-content {
+    max-width: 600px;
+    width: 90%;
+}
+
+/* Сетка для машин в гараже */
+.garage-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 15px;
+    max-height: 400px;
+    overflow-y: auto;
+    /* Прокрутка, если машин много */
+    padding: 10px;
+    margin-top: 20px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+}
+
+/* Карточка машины в гараже */
+.garage-item {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 10px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.garage-item img {
+    width: 80px;
+    height: auto;
+}
+
+.garage-item span {
+    display: block;
+    font-size: 12px;
+    margin-top: 5px;
+    color: white;
+}
+
+/* Стили для баланса */
+.balance-container {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #00ff88;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+}
+
+/* Кнопка продажи в гараже */
+.sell-btn {
+    background: #ff3333;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 5px 10px;
+    margin-top: 10px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: transform 0.2s;
+}
+
+.sell-btn:hover {
+    transform: scale(1.1);
+    background: #ff0000;
+}
+
+/* Цена машины */
+.price-tag {
+    font-size: 0.9rem;
+    color: #ffd700;
+    /* Золотой цвет */
+    margin-top: 5px;
+    font-weight: bold;
+}
+
+/* Кнопка бонуса */
+.bonus-btn {
+    background: linear-gradient(45deg, #ffd700, #ff8c00);
+    color: black;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 20px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom: 20px;
+    transition: transform 0.2s, opacity 0.2s;
+    box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+}
+
+.bonus-btn:hover:not(:disabled) {
+    transform: scale(1.05);
+}
+
+/* Когда кнопка неактивна (идет таймер) */
+.bonus-btn:disabled {
+    background: #555;
+    color: #999;
+    cursor: not-allowed;
+    box-shadow: none;
+}
