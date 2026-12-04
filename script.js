@@ -73,10 +73,10 @@ const cars = [
     { name: 'Lada 2107', img: '2107.jpg', rarity: 'common', baseSpeed: 150 },
     { name: 'Lada 2101', img: '2101.jpg', rarity: 'common', baseSpeed: 150 },
     { name: 'Lada 2109', img: '2109.jpg', rarity: 'common', baseSpeed: 150 },
-    { name: 'Буханка', img: '452.jpg', rarity: 'common', baseSpeed: 120 },
-    { name: 'Веста', img: 'веста.jpg', rarity: 'common', baseSpeed: 165 },
-    { name: 'Нива', img: 'нива.jpg', rarity: 'common', baseSpeed: 120 },
-    { name: 'Priora', img: 'приор.jpg', rarity: 'common', baseSpeed: 150 },
+    { name: 'BUHANKA', img: '452.jpg', rarity: 'common', baseSpeed: 120 },
+    { name: 'Vesta', img: 'Vesta.jpg', rarity: 'common', baseSpeed: 165 },
+    { name: 'Niva', img: 'Niva.jpg', rarity: 'common', baseSpeed: 120 },
+    { name: 'Priora', img: 'Priora.jpg', rarity: 'common', baseSpeed: 150 },
 
     // 6 Необычных (Зеленые)
     { name: 'E39', img: 'e39.jpg', rarity: 'uncommon', baseSpeed: 190 },
@@ -100,9 +100,9 @@ const cars = [
     { name: 'AMG GT', img: '0009.jpg', rarity: 'legendary', baseSpeed: 300 },
 
     // 3 Мифических (Золотые)
-    { name: 'Bugatti La Voiture Noire 2019', img: 'Bugatti La Voiture Noire 2019.jpg', rarity: 'mythic', baseSpeed: 490 },
-    { name: 'Koenigsegg Agera', img: 'Koenigsegg Agera.jpg', rarity: 'mythic', baseSpeed: 460 },
-    { name: 'Lamborghini Egoista', img: 'Lamborghini Egoista.jpg', rarity: 'mythic', baseSpeed: 450 }
+    { name: 'BugattiLaVoitureNoire 2019', img: 'BugattiLaVoitureNoire2019.jpg', rarity: 'mythic', baseSpeed: 490 },
+    { name: 'KoenigseggAgera', img: 'KoenigseggAgera.jpg', rarity: 'mythic', baseSpeed: 460 },
+    { name: 'LamborghiniEgoista', img: 'LamborghiniEgoista.jpg', rarity: 'mythic', baseSpeed: 450 }
 ];
 
 // Добавляем цену каждой машине
